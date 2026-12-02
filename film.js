@@ -7,7 +7,14 @@
   const conn = navigator.connection || {};
   const slowNet = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '') || (conn.downlink && conn.downlink < 3);
   const small = slowNet || matchMedia('(max-width: 820px), (max-aspect-ratio: 11/10)').matches;
-  document.querySelectorAll('video[data-src]').forEach(v => { if (v.id === 'storyfilmrev') return; v.src = (small && v.dataset.srcM) || v.dataset.src; v.preload = v.closest('.story') ? 'auto' : 'metadata'; });
+  // ролики ниже первого экрана (цех, яйца) и их постеры грузятся, только когда до них долистали
+  const attach = v => { if (v.dataset.poster) v.poster = v.dataset.poster; v.src = (small && v.dataset.srcM) || v.dataset.src; v.preload = v.dataset.scrub ? 'auto' : 'metadata'; if (v.dataset.scrub) { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); } };
+  const lazyIO = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lazyIO.unobserve(e.target); attach(e.target); } }), { rootMargin: '120% 0px' });
+  document.querySelectorAll('video[data-src]').forEach(v => {
+    if (v.id === 'storyfilmrev') return;
+    if (v.hasAttribute('data-lazy') && lazyIO) return lazyIO.observe(v);
+    v.src = (small && v.dataset.srcM) || v.dataset.src; v.preload = v.closest('.story') ? 'auto' : 'metadata';
+  });
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   function scrubber(video, getP, watchEl) {

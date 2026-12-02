@@ -8,7 +8,7 @@
 <meta name="description" content="Литьё под давлением с IML, термоформование, экструзия плёнки и крупная тара. Более 100 позиций, две площадки в Буда-Кошелево.">
 <meta property="og:title" content="Зен Пласт — производитель полимерной тары и упаковки">
 <meta property="og:description" content="Литьё под давлением с IML, термоформование, экструзия плёнки и крупная тара. Более 100 позиций, две площадки в Буда-Кошелево.">
-<meta property="og:image" content="https://mrscrawley.github.io/zenplast-site/media/og.jpg?v=2">
+<meta property="og:image" content="https://mrscrawley.github.io/zenplast-site/media/og.jpg?v=100">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://mrscrawley.github.io/zenplast-site/">
@@ -16,13 +16,19 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mrscrawley.github.io/zenplast-site/media/og.jpg?v=2">
+<meta name="twitter:image" content="https://mrscrawley.github.io/zenplast-site/media/og.jpg?v=100">
 <link rel="icon" href="media/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=99">
+<link rel="preload" href="vendor/gsap.min.js" as="script">
+<link rel="preload" href="vendor/ScrollTrigger.min.js" as="script">
+<link rel="preload" href="vendor/lenis.min.js" as="script">
+<link rel="preload" href="common.js?v=100" as="script">
+<link rel="preload" href="app.js?v=100" as="script">
+<link rel="preload" href="film.js?v=100" as="script">
+<link rel="stylesheet" href="style.css?v=100">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">К содержанию</a>
@@ -180,7 +186,7 @@
       </dl>
     </div>
     <div class="prod-media">
-      <video data-src="media/prod.mp4" data-src-m="media/prod-m.mp4" poster="media/prod.jpg" muted loop playsinline preload="none" aria-label="Цех Зен Пласт"></video>
+      <video data-src="media/prod.mp4" data-src-m="media/prod-m.mp4" data-poster="media/prod.jpg" data-lazy muted loop playsinline preload="none" aria-label="Цех Зен Пласт"></video>
     </div>
   </section>
 
@@ -221,7 +227,7 @@
 
   <!-- 7. ЯЙЦА -->
   <section class="eggs" id="eggs" aria-label="Упаковка для яиц">
-    <div class="eggs-media" aria-hidden="true"><video data-scrub="eggs" src="media/eggs-v4.mp4" poster="media/eggs.jpg?v=4" muted playsinline preload="auto"></video></div>
+    <div class="eggs-media" aria-hidden="true"><video data-scrub="eggs" data-src="media/eggs-v4.mp4" data-poster="media/eggs.jpg?v=100" data-lazy muted playsinline preload="none"></video></div>
     <div class="eggs-copy">
       <p class="eyebrow" data-en="For poultry farms">Птицефабрикам</p>
       <h2 data-en="Clear packs for eggs">Прозрачная упаковка для&nbsp;яиц</h2>
@@ -268,18 +274,18 @@
       <h2 data-en="Brands that trust us">Нам доверяют</h2>
     </div>
     <ul class="logos">
-      <li><img src="media/partners/danone.png" alt="Danone"></li>
-      <li><img src="media/partners/savushkin.png" alt="Савушкин"></li>
-      <li><img src="media/partners/santa-bremor.png" alt="Санта Бремор"></li>
-      <li><img src="media/partners/ingman.png" alt="Ingman"></li>
-      <li><img src="media/partners/karat.png" alt="Карат"></li>
-      <li><img src="media/partners/exponenta.png" alt="Экспонента"></li>
-      <li><img src="media/partners/servolux.png" alt="Серволюкс"></li>
-      <li><img src="media/partners/milavitsa.png" alt="Milavitsa"></li>
-      <li><img src="media/partners/timosha.png" alt="Тимоша"></li>
-      <li><img src="media/partners/jinn.png" alt="Джинн"></li>
-      <li><img src="media/partners/dzerjinskii.png" alt="Агрокомбинат Дзержинский"></li>
-      <li><img src="media/partners/1m.png" alt="1М Молочный"></li>
+      <li><img src="media/partners/danone.png" alt="Danone" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/savushkin.png" alt="Савушкин" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/santa-bremor.png" alt="Санта Бремор" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/ingman.png" alt="Ingman" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/karat.png" alt="Карат" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/exponenta.png" alt="Экспонента" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/servolux.png" alt="Серволюкс" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/milavitsa.png" alt="Milavitsa" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/timosha.png" alt="Тимоша" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/jinn.png" alt="Джинн" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/dzerjinskii.png" alt="Агрокомбинат Дзержинский" loading="lazy" decoding="async"></li>
+      <li><img src="media/partners/1m.png" alt="1М Молочный" loading="lazy" decoding="async"></li>
     </ul>
   </section>
 
@@ -487,12 +493,12 @@ c-27 -27 -18 -580 10 -600 17 -12 116 -14 664 -14 618 1 645 1 663 -17 18 -19
 <script src="vendor/d3-array.min.js"></script>
 <script src="vendor/d3-geo.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
-<script src="data/catalog.js?v=99"></script>
-<script src="data/be.js?v=2"></script>
-<script src="common.js?v=99"></script>
-<script src="app.js?v=99"></script>
-<script src="geo.js?v=99"></script>
-<script src="film.js?v=99"></script>
-<script src="fx.js?v=99"></script>
+<script src="data/catalog.js?v=100"></script>
+<script src="data/be.js?v=100"></script>
+<script src="common.js?v=100"></script>
+<script src="app.js?v=100"></script>
+<script src="geo.js?v=100"></script>
+<script src="film.js?v=100"></script>
+<script src="fx.js?v=100"></script>
 </body>
 </html>
