@@ -54,7 +54,7 @@
   arcs.forEach(({ a }) => { const L = a.getTotalLength(); a.style.strokeDasharray = L; a.style.strokeDashoffset = L; a.dataset.l = L; });
 
   // контуры стран (сеть нужна только для подложки; без неё карта всё равно работает)
-  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r => r.json()).then(topo => {
+  fetch('vendor/countries-110m.json').then(r => r.json()).then(topo => {
     const fc = topojson.feature(topo, topo.objects.countries);
     const near = new Set(['112', '643', '804', '616', '440', '428', '233', '398', '246', '498', '268', '051', '031', '795', '860']);
     fc.features.filter(f => near.has(String(f.id).padStart(3, '0'))).forEach(f => {
