@@ -51,19 +51,19 @@
     async function run() {
       if (busy || !seg) return; busy = true; const my = gen;
       while (tgtK !== curK && my === gen) {
-        const k = tgtK, rate = 1.6;
+        const k = tgtK, rate = 2.5;
         // дальний прыжок: встаём на соседний с целью кадр и проигрываем только последний переход
         if (Math.abs(k - curK) > 1) { const pre = k > curK ? k - 1 : k + 1; await seek(film, pre * seg); curK = pre; }
         if (k > curK || !rev || rev.readyState < 2) {
           if (k < curK) { await seek(film, k * seg); curK = k; break; }
           film.playbackRate = rate; story.classList.remove('is-rev');
           film.play().catch(() => {});
-          await until(film, () => film.currentTime >= k * seg - .03 || film.ended, seg / rate * 1000 + 1500);
+          await until(film, () => { if (tgtK !== k) film.playbackRate = 4; return film.currentTime >= k * seg - .03 || film.ended; }, seg / rate * 1000 + 1500);
           film.pause(); if (my !== gen) break; await seek(film, k * seg);
         } else {
           await seek(rev, dur - curK * seg);
           story.classList.add('is-rev'); rev.playbackRate = rate; rev.play().catch(() => {});
-          await until(rev, () => rev.currentTime >= dur - k * seg - .03 || rev.ended, seg / rate * 1000 + 1500);
+          await until(rev, () => { if (tgtK !== k) rev.playbackRate = 4; return rev.currentTime >= dur - k * seg - .03 || rev.ended; }, seg / rate * 1000 + 1500);
           rev.pause(); if (my !== gen) break; await seek(film, k * seg); story.classList.remove('is-rev');
         }
         if (my !== gen) break;
