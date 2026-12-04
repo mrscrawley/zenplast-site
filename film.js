@@ -5,7 +5,7 @@
   // источники: на телефоне и узких экранах — лёгкие версии роликов
   // лёгкие версии роликов: телефон, узкий экран или медленное соединение
   const conn = navigator.connection || {};
-  const slowNet = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '') || (conn.downlink && conn.downlink < 3);
+  const slowNet = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
   const small = slowNet || matchMedia('(max-width: 820px), (max-aspect-ratio: 11/10)').matches;
   // ролики ниже первого экрана (цех, яйца) и их постеры грузятся, только когда до них долистали
   const attach = v => { if (v.dataset.poster) v.poster = v.dataset.poster; v.src = (small && v.dataset.srcM) || v.dataset.src; v.preload = v.dataset.scrub ? 'auto' : 'metadata'; if (v.dataset.scrub) { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); } };
@@ -59,7 +59,7 @@
     // ждём кадр-цель, но не дольше лимита: если видео не пошло, переход завершится мгновенно
     const until = (v, test, ms) => new Promise(r => { const t0 = performance.now(); const f = () => (test() || performance.now() - t0 > ms) ? r() : requestAnimationFrame(f); requestAnimationFrame(f); });
     async function run() {
-      if (busy || !seg) return; busy = true; const my = gen;
+      if (busy || !seg) return; busy = true; const my = gen; story.classList.remove('at-start');
       while (tgtK !== curK && my === gen) {
         const k = tgtK, rate = 2.5;
         // дальний прыжок: встаём на соседний с целью кадр и проигрываем только последний переход
@@ -79,18 +79,19 @@
         if (my !== gen) break;
         curK = k;
       }
-      busy = false;
+      busy = false; atStart();
       if (my === gen && tgtK !== curK) run();
     }
     // мгновенный переход (меню): без проигрывания, сразу кадр главы
     ZP.filmJump = k => {
       k = Math.max(0, Math.min(K, k)); gen++; tgtK = curK = k;
       film.pause(); if (rev) rev.pause(); story.classList.remove('is-rev');
-      if (seg) film.currentTime = k * seg; busy = false;
+      if (seg) film.currentTime = k * seg; busy = false; atStart();
     };
     ZP.filmGo = k => { tgtK = Math.max(0, Math.min(K, k)); if (ZP.reduce && seg) { film.currentTime = tgtK * seg; curK = tgtK; return; } run(); };
     film.addEventListener('loadedmetadata', () => { if (curK && seg) film.currentTime = curK * seg; ZP.filmGo(tgtK); });
-    story.classList.add('has3d', 'is-film');
+    story.classList.add('has3d', 'is-film', 'at-start');
+    const atStart = () => story.classList.toggle('at-start', curK === 0 && tgtK === 0 && !busy);
   }
 
   // --- малые ролики: прогресс считаем по самому ролику — на телефоне секция выше и картинка в ней сверху

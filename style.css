@@ -707,7 +707,7 @@ p{margin:0}
 @media (max-width:820px){.cases-caps{font-size:13px;gap:8px}#cases3d{height:46svh}}
 
 /* Фильм истории и ролики Higgsfield по прокрутке */
-#storyfilm,#storyfilmrev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+#storyfilm,#storyfilmrev,#storystill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
 #storyfilmrev{z-index:2;visibility:hidden}
 .story.is-rev #storyfilmrev{visibility:visible}
 .orbits{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
@@ -786,7 +786,7 @@ p{margin:0}
 .range-body > *{min-width:0}
 @media (max-width:820px),(max-aspect-ratio:11/10){
   .story-pin{grid-template-rows:minmax(0,34fr) minmax(0,66fr);padding-bottom:84px}
-  #storyfilm,#storyfilmrev{object-position:62% 50%}
+  #storyfilm,#storyfilmrev,#storystill{object-position:62% 50%}
   .ch{gap:10px}
   .ch .hero-title{font-size:clamp(36px,10vw,52px);margin:0}
   .ch .hero-actions{flex-wrap:nowrap;gap:8px}
@@ -833,7 +833,7 @@ p{margin:0}
 /* --- телефон: крупный кадр фильма — блок выше, видео заполняет его по высоте (подрезаются только бока) --- */
 @media (max-width:820px),(max-aspect-ratio:11/10){
   .story-pin{grid-template-rows:minmax(0,44fr) minmax(0,56fr)}
-  #storyfilm,#storyfilmrev{object-fit:cover;object-position:56% 50%}
+  #storyfilm,#storyfilmrev,#storystill{object-fit:cover;object-position:56% 50%}
   .story-stage::before{background:linear-gradient(180deg,var(--bg) 0,transparent 5%,transparent 94%,var(--bg) 100%)}
   .ch{gap:8px}
   .ch-title{font-size:clamp(28px,7.4vw,40px)}
@@ -872,3 +872,7 @@ p{margin:0}
   .hdr .burger{margin-left:10px}
   .mmenu-lang{display:none}
 }
+
+/* --- чёткий первый кадр (4K-апскейл ключевого кадра) поверх фильма, пока история в начале --- */
+#storystill{z-index:2;opacity:0;transition:opacity .35s;pointer-events:none}
+.story.at-start #storystill{opacity:1}
