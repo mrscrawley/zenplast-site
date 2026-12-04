@@ -134,5 +134,15 @@
     for (const g of window.CATALOG || []) for (const s of g.subs) for (const it of s.items) if (it.slug === slug) return { g, s, it };
     return null;
   };
+  // значки свойств изделия (из таблицы продукции): холодное, горячее, PP 5, IML
+  const IC = {
+    cold: ['Для холодного', 'For cold products', '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>'],
+    hot: ['Для горячего', 'For hot products', '<path d="M8 20c-2-2.5 1.5-4 0-7.5M12 20c-2-2.5 1.5-4 0-7.5M16 20c-2-2.5 1.5-4 0-7.5"/><path d="M5 9.5h14"/>'],
+    pp5: ['PP 5 — перерабатывается', 'PP 5, recyclable', '<path d="M9.2 5.2 12 3.5l2.8 1.7M17.6 9.4l1.6 2.9-1.4 2.6M6.4 9.4l-1.6 2.9 1.4 2.6M8.5 19.5h7"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-family="inherit" stroke="none" fill="currentColor" font-weight="600">5</text>'],
+    iml: ['IML-этикетка', 'IML label', '<path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M8 10.5h8M8 13.5h5"/>']
+  };
+  ZP.iconSvg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][2]}</svg>`;
+  ZP.iconLabel = k => ZP.t(IC[k][0], IC[k][1]);
+  ZP.iconKeys = list => (list || []).filter(k => IC[k]);
   ZP.esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 })();

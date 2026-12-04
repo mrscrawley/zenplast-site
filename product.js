@@ -55,6 +55,7 @@
         <div class="pd-info">
           <p class="eyebrow">${ZP.esc(ZP.t(s.ru, s.en))}</p>
           <h1>${ZP.esc(title)}</h1>
+          ${ZP.iconKeys(it.icons).length ? `<ul class="pd-icons">${ZP.iconKeys(it.icons).map(k => `<li>${ZP.iconSvg(k)}<span>${ZP.esc(ZP.iconLabel(k))}</span></li>`).join('')}</ul>` : ''}
           ${specs}
           <div class="pd-actions">
             <a class="btn btn-solid" href="index.html?sample=${encodeURIComponent(it.slug)}#contacts">${ZP.t('Запросить образец', 'Request a sample')}</a>
