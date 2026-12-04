@@ -878,13 +878,13 @@ p{margin:0}
 .story.at-start #storystill{opacity:1}
 
 /* --- значки свойств изделия --- */
-.card-icons{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:1}
+.card-icons{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .card-icons i{width:30px;height:30px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;color:var(--blue)}
 .card-icons svg,.pd-icons svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pd-icons{list-style:none;margin:-2svh 0 3svh;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pd-icons li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;color:var(--blue);font-size:14px}
 .pd-icons li span{color:var(--ink)}
-@media (max-width:820px){.card-icons{left:8px;bottom:8px;gap:4px}.card-icons i{width:24px;height:24px}.card-icons svg{width:14px;height:14px}}
+@media (max-width:820px){.card-icons{gap:4px;margin-top:8px}.card-icons i{width:24px;height:24px}.card-icons svg{width:14px;height:14px}}
 @media print{.pd-icons li{border:1px solid #ccd}}
 
 /* --- страница «Производство» --- */
