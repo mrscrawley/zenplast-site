@@ -42,7 +42,7 @@
     ['исполнения', 'versions'], ['грибок', 'mushroom cap'], ['мл', 'ml'], ['г', 'g'], ['мм', 'mm'], ['мкм', 'µm'], ['кг', 'kg'], ['ПЭТ', 'PET'], ['ПП', 'PP'], ['Айран', 'ayran'], ['Экспонента', 'Exponenta'], ['Мираторг', 'Miratorg']];
   ZP.lang = ['ru', 'be', 'en'].includes(qs.get('lang')) ? qs.get('lang') : (store.get('zp-lang') || 'ru');
   // беларуская: слоўнік data/be.js, ключ — рускі тэкст (непарыўныя прабелы нармалізуюцца)
-  const norm = s => String(s).replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = s => String(s).replace(/&shy;|\u00ad/g, '').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
   const BE = {}; for (const [k, v] of Object.entries(window.ZP_BE || {})) BE[norm(k)] = v;
   const be = s => { const v = BE[norm(s)]; return v === undefined ? s : v; };
   ZP.be = be;
