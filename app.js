@@ -117,7 +117,7 @@
       ZP.revealLines && ZP.revealLines(chs[i], prev ? .32 : .15);
       navs.forEach((b, k) => b.classList.toggle('is-on', k === i));
       ZP.filmGo && ZP.filmGo(i);
-      if (i === 1 && counter && !counted) { counted = true; cnt.v = 0; gsap.to(cnt, { v: 700, duration: reduce ? 0 : 2, ease: 'power3.out', onUpdate: () => counter.textContent = Math.round(cnt.v) }); }
+      if (i === 1 && counter && !counted) { counted = true; cnt.v = 0; gsap.to(cnt, { v: +counter.dataset.count || 1000, duration: reduce ? 0 : 2, ease: 'power3.out', onUpdate: () => counter.textContent = Math.round(cnt.v) }); }
     }
     gsap.set(chs, { autoAlpha: 0 }); setCh(0);
     // каждый жест прокрутки доводит до следующей главы
