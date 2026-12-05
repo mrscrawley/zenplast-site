@@ -37,13 +37,16 @@
     const sup = fc ? fc.features.filter(f => SUPPLY.has(String(f.id).padStart(3, '0'))) : [];
     if (sup.length) proj.fitExtent([[40, 30], [W - 30, H - 20]], { type: 'FeatureCollection', features: sup });
     else proj.fitExtent([[40, 30], [W - 30, H - 20]], { type: 'MultiPoint', coordinates: [HUB.c, ...ROUTES, ...BY] });
+    // обрезаем контуры по рамке карты: без этого Антарктида и страны за полюсом коническая проекция растягивает
+    // в путь на сотни миллионов пикселей, и браузер замирает на полсекунды, отрисовывая его
+    proj.clipExtent([[-60, -60], [W + 60, H + 60]]);
     [gLand, gSup, gArcs, gDots, gLab].forEach(g => g.replaceChildren());
     arcs.length = 0;
     if (fc) {
       const [[x0, y0], [x1, y1]] = [[-60, -60], [W + 60, H + 60]];
       fc.features.forEach(f => {
         const id = String(f.id).padStart(3, '0');
-        if (SUPPLY.has(id)) return;
+        if (SUPPLY.has(id) || id === '010') return; // 010 — Антарктида
         const b = path.bounds(f);
         if (b[1][0] < x0 || b[0][0] > x1 || b[1][1] < y0 || b[0][1] > y1) return;
         el('path', { d: path(f), class: 'geo-country' }, gLand);
