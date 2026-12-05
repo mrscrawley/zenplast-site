@@ -824,9 +824,15 @@ p{margin:0}
 @media (max-width:820px){.q-tip{font-size:13px}.q-tag.is-open .q-tip{width:200px}}
 
 /* --- меню шапки по центру экрана (на широких экранах) --- */
-@media (min-width:1101px){
+@media (min-width:1500px){
   .nav{position:absolute;left:50%;transform:translateX(-50%);margin-left:0}
   .lang{margin-left:auto}
+}
+/* 1101–1499: меню в общем ряду, ужимается, не наезжает на языки и кнопку */
+@media (min-width:1101px) and (max-width:1499px){
+  .hdr{gap:clamp(14px,1.6vw,28px)}
+  .nav{gap:clamp(14px,1.5vw,26px);margin-left:auto}
+  .nav a{font-size:clamp(13.5px,1.1vw,15px);white-space:nowrap}
 }
 
 /* --- гранулы в невесомости: шесть отдельных объектов --- */
@@ -945,3 +951,25 @@ p{margin:0}
 .fx-ph.is-studio{background:linear-gradient(160deg,#eef3f8,#dfe8f1)}
 .fx-ph.is-studio img{mix-blend-mode:multiply;transform:scale(1.12)}
 .fx-ph.is-studio:hover img{transform:scale(1.17)}
+
+/* ===== Текст не шире своей колонки (05.12.2026) =====
+   Шрифты в колонке истории и в шапке «Производства» ограничены шириной колонки (cqi),
+   иначе на ноутбуках с узким/невысоким окном цифры и длинные слова заходят на картинку. */
+.story-copy,.fx-hero-copy{container-type:inline-size}
+.ch,.fx-hero-copy{min-width:0}
+@media (min-width:821px) and (min-aspect-ratio:11/10){
+  .ch .hero-title{font-size:min(clamp(44px,calc(var(--u)*7.6),116px),15.5cqi)}
+  .ch-title{font-size:min(clamp(32px,calc(var(--u)*4.2),64px),10.5cqi)}
+  .ch-big b{font-size:min(clamp(64px,calc(var(--u)*8.4),150px),24cqi)}
+  .ch-big i{font-size:min(clamp(36px,calc(var(--u)*5),80px),14cqi)}
+  .ch-facts{gap:min(32px,5cqi)}
+  .ch-facts b{font-size:min(clamp(24px,calc(var(--u)*2.6),38px),7cqi)}
+  .ch-paths b{font-size:min(clamp(19px,calc(var(--u)*1.8),26px),5.6cqi)}
+  .ch-spec{gap:12px min(28px,4cqi)}
+  .ch-spec dd{font-size:clamp(15px,min(calc(var(--u)*2.3),calc(5.8cqi - 4px)),36px)}
+}
+@media (min-width:821px){
+  .fx-hero h1{font-size:min(clamp(40px,calc(var(--u)*5.6),84px),11cqi)}
+  .fx-hero .prod-facts{gap:min(4vw,6cqi)}
+  .fx-hero .prod-facts dt{font-size:min(clamp(44px,calc(var(--u)*5.4),80px),14cqi)}
+}
