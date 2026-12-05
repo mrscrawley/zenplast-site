@@ -941,3 +941,7 @@ p{margin:0}
 .fx-grid--trio{grid-template-columns:repeat(3,1fr)}
 .fx-grid--trio .fx-ph{aspect-ratio:2/3}
 @media (max-width:820px){.fx-grid--trio{grid-template-columns:1fr 1fr}.fx-grid--trio .fx-ph:last-child{grid-column:span 2;aspect-ratio:3/2}}
+/* студийное фото изделия среди фото цеха: белый фон растворяется в карточке */
+.fx-ph.is-studio{background:linear-gradient(160deg,#eef3f8,#dfe8f1)}
+.fx-ph.is-studio img{mix-blend-mode:multiply;transform:scale(1.12)}
+.fx-ph.is-studio:hover img{transform:scale(1.17)}
