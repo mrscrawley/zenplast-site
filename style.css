@@ -468,23 +468,29 @@ p{margin:0}
 .geo{display:grid;grid-template-columns:minmax(300px,36%) 1fr;align-items:center;gap:4vw;padding:12svh var(--pad);background:var(--bg);overflow:hidden}
 .geo-copy{display:flex;flex-direction:column;gap:18px}
 .geo h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw)}
-.geo-stats{display:flex;gap:36px}
+.geo-stats{display:flex;gap:36px;flex-wrap:wrap}
 .geo-stats b{display:block;font-family:var(--display);font-size:clamp(48px,calc(var(--u)*6),88px);font-weight:var(--dw);letter-spacing:-.05em;line-height:1;color:var(--blue)}
 .geo-stats span{font-size:14px;color:var(--ink-2)}
 .geo-stage{position:relative;min-width:0}
 #geo-map{width:100%;height:auto;max-height:76svh;display:block;overflow:visible}
-.geo-city text,.geo-hub text{paint-order:stroke;stroke:var(--bg-2);stroke-width:4px;stroke-linejoin:round}
-.geo-country{fill:url(#geoFill);stroke:var(--bg);stroke-width:1.2}
-.geo-country.is-by,.geo-country.is-ru{fill:url(#geoFillHi)}
-.geo-arc{fill:none;stroke:var(--blue);stroke-width:2.2;opacity:.55;stroke-linecap:round}
-.geo-arc.geo-ru{stroke-dasharray:none}
-.geo-city circle{fill:var(--blue);opacity:.25;transition:opacity .4s}
-.geo-city text{font:500 21px var(--body);fill:var(--ink);opacity:0;transition:opacity .4s}
+.geo-hub text,.geo-lab{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.geo-country{fill:url(#geoFill);stroke:var(--bg);stroke-width:1;opacity:.75}
+.geo-sup-c{fill:#dfe9f2;stroke:#f4f8fb;stroke-width:1.4;stroke-linejoin:round;transition:fill 1.2s ease}
+#geo-map.is-lit .geo-sup-c{fill:#b9d2ea}
+#geo-map.is-lit .geo-sup-c.is-by{fill:#2f6fb3}
+.geo-arc{fill:none;stroke:var(--blue-2);stroke-width:1.6;opacity:.45;stroke-linecap:round}
+.geo-city circle{fill:var(--blue);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .4s}
 .geo-city.is-on circle{opacity:1}
-.geo-city.is-on text{opacity:1}
+.geo-by-dot{fill:#fff;opacity:0;transition:opacity .6s}
+#geo-map.is-lit .geo-by-dot{opacity:.95}
+.geo-lab{font:500 20px var(--body);fill:var(--ink-2);letter-spacing:.01em;opacity:0;transition:opacity .8s}
+#geo-map.is-done .geo-lab,#geo-map.is-lit .geo-lab--xl,#geo-map.is-lit .geo-lab--by{opacity:1}
+.geo-lab--xl{font-size:44px;font-weight:500;fill:var(--blue-2);letter-spacing:-.02em;opacity:0}
+.geo-lab--l{font-size:26px;fill:var(--blue-2)}
+.geo-lab--by{font-size:20px;font-weight:600;fill:var(--blue-2)}
 .geo-hub circle{fill:var(--blue)}
 .geo-hub .pulse{fill:var(--blue);opacity:.18;transform-origin:center;transform-box:fill-box;animation:geoPulse 2.4s ease-out infinite}
-.geo-hub text{font:600 25px var(--body);fill:var(--blue-2)}
+.geo-hub text{font:600 20px var(--body);fill:var(--blue-2)}
 @keyframes geoPulse{0%{transform:scale(.5);opacity:.35}100%{transform:scale(2.2);opacity:0}}
 
 /* ВАКАНСИИ (п.8) */
@@ -602,8 +608,9 @@ p{margin:0}
   .logos{grid-template-columns:repeat(3,1fr);gap:10px}
   .jobs{grid-template-columns:1fr}
   .geo{grid-template-columns:1fr}
-  .geo-city text{font-size:30px}
-  .geo-hub text{font-size:34px}
+  .geo-stage{margin:0 calc(var(--pad) * -.6)}
+  .geo-lab{font-size:30px}.geo-lab--xl{font-size:60px}.geo-lab--l{font-size:36px}.geo-lab--by{font-size:28px}
+  .geo-hub text{font-size:28px}
   .contacts{grid-template-columns:1fr}
   .ct-list{grid-template-columns:1fr;padding-top:0}
   .pd{grid-template-columns:1fr}
