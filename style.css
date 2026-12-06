@@ -468,9 +468,6 @@ p{margin:0}
 .geo{display:grid;grid-template-columns:minmax(300px,36%) 1fr;align-items:center;gap:4vw;padding:12svh var(--pad);background:var(--bg);overflow:hidden}
 .geo-copy{display:flex;flex-direction:column;gap:18px}
 .geo h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw)}
-.geo-stats{display:flex;gap:36px;flex-wrap:wrap}
-.geo-stats b{display:block;font-family:var(--display);font-size:clamp(48px,calc(var(--u)*6),88px);font-weight:var(--dw);letter-spacing:-.05em;line-height:1;color:var(--blue)}
-.geo-stats span{font-size:14px;color:var(--ink-2)}
 .geo-stage{position:relative;min-width:0}
 #geo-map{width:100%;height:auto;max-height:76svh;display:block;overflow:visible}
 .geo-hub text,.geo-lab{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
