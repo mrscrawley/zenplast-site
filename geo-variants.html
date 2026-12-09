@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Карта поставок — 4 варианта</title>
+<link rel="stylesheet" href="style.css?v=128">
+<style>
+  body{background:var(--bg);color:var(--ink);margin:0}
+  .vh{padding:6svh var(--pad) 2svh;font:500 14px var(--body);color:var(--ink-2)}
+  .vh h1{font:500 clamp(28px,3vw,44px)/1.05 var(--display);color:var(--ink);margin:0 0 8px;letter-spacing:-.02em}
+  .vv{display:grid;grid-template-columns:minmax(300px,34%) 1fr;align-items:center;gap:4vw;padding:10svh var(--pad);position:relative;overflow:hidden;min-height:92svh}
+  .vv + .vv{border-top:1px solid var(--line)}
+  .vtag{position:absolute;top:28px;left:var(--pad);font:600 13px var(--body);letter-spacing:.04em;color:var(--blue);background:#fff;border-radius:99px;padding:7px 14px}
+  .vv h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw);margin:14px 0 18px}
+  .vv .sec-lead{max-width:30em}
+  .vv svg,.vv canvas{width:100%;height:auto;display:block}
+  .note{margin-top:26px;font:400 14px/1.5 var(--body);color:var(--ink-2);max-width:30em;border-left:2px solid var(--blue);padding-left:14px}
+
+  /* A — точечная сетка */
+  .a-dot{fill:#bcd0e2}
+  .a-dot.s{fill:#4f8cc9}
+  .a-dot.by{fill:var(--blue-2)}
+  .a-route{fill:none;stroke:var(--blue);stroke-width:1.3;stroke-dasharray:2 6;stroke-linecap:round;opacity:.75;animation:aFlow 1.6s linear infinite}
+  @keyframes aFlow{to{stroke-dashoffset:-16}}
+  .a-end{fill:#fff;stroke:var(--blue);stroke-width:2}
+  .lab{font:500 20px var(--body);fill:var(--ink-2);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+  .lab.xl{font-size:42px;fill:var(--blue-2);letter-spacing:-.02em}
+  .lab.l{font-size:26px;fill:var(--blue-2)}
+  .hub circle{fill:var(--blue)}
+  .hub .pulse{fill:var(--blue);opacity:.2;transform-origin:center;transform-box:fill-box;animation:geoPulse 2.4s ease-out infinite}
+  .hub text{font:600 19px var(--body);fill:var(--blue-2);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+
+  /* B — силуэт и список */
+  .b-sil{fill:#fff;stroke:#d5e5f2;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 18px 30px rgba(1,58,119,.12))}
+  .b-sil.by{fill:var(--blue)}
+  .b-pin circle{fill:var(--blue)}
+  .b-pin text{font:600 13px var(--body);fill:#fff;text-anchor:middle;dominant-baseline:central}
+  .b-pin.by circle{fill:#fff}.b-pin.by text{fill:var(--blue)}
+  .b-pin{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+  .b-pin.is-hl{transform:scale(1.35)}
+  .b-sil.is-hl{fill:#e3eefa}
+  .b-sil.by.is-hl{fill:var(--blue-2)}
+  .b-list{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:30em}
+  .b-list li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font:500 17px var(--body);cursor:default;transition:color .2s}
+  .b-list li b{font:600 12px var(--body);color:var(--blue);min-width:20px}
+  .b-list li.is-hl{color:var(--blue)}
+
+  /* C — глобус */
+  .vv.c .vstage{display:flex;justify-content:center}
+  #c-globe{max-width:640px;cursor:grab;touch-action:pan-y}
+  #c-globe:active{cursor:grabbing}
+  .c-sea{fill:url(#cSea)}
+  .c-grat{fill:none;stroke:#fff;stroke-width:.6;opacity:.5}
+  .c-land{fill:#e9f1f8;stroke:#c9dbea;stroke-width:.6}
+  .c-sup{fill:#5e98d1;stroke:#e9f1f8;stroke-width:.8}
+  .c-sup.by{fill:var(--blue-2)}
+  .c-route{fill:none;stroke:var(--blue-2);stroke-width:1.4;opacity:.8}
+  .c-end{fill:#fff;stroke:var(--blue-2);stroke-width:1.6}
+  .c-rim{fill:url(#cRim);pointer-events:none}
+
+  /* D — тёмная логистика */
+  .vv.d{background:#08182b;color:#e6eef6;border-top:0}
+  .vv.d .eyebrow{color:#7fb2e6}
+  .vv.d .sec-lead,.vv.d .note{color:#a9bccf}
+  .vv.d .note{border-color:#4f9be6}
+  .vv.d .vtag{background:#12304f;color:#9cc8f2}
+  .d-land{fill:#0f243c;stroke:#1d3a5a;stroke-width:.7}
+  .d-sup{fill:#14365a;stroke:#3b6c9e;stroke-width:.9}
+  .d-sup.by{fill:#2a6cb0;stroke:#7fb2e6}
+  .d-route{fill:none;stroke:#3f86d1;stroke-width:1;opacity:.35}
+  .d-spark{fill:none;stroke:url(#dSpark);stroke-width:2.4;stroke-linecap:round}
+  .d-end{fill:#9fd0ff}
+  .d-hub circle{fill:#9fd0ff}
+  .d-hub .halo{fill:url(#dHalo)}
+  .d-lab{font:500 19px var(--body);fill:#7f97b0}
+  .d-lab.xl{font-size:40px;fill:#cfe2f5;letter-spacing:-.02em}
+  .d-lab.l{font-size:25px;fill:#b5cde6}
+  .d-hub text{font:600 18px var(--body);fill:#e6f2ff}
+
+  @media (max-width:900px){.vv{grid-template-columns:1fr;min-height:0;padding-top:12svh}.b-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="vh">
+  <h1>Карта поставок — 4 варианта</h1>
+  Текст слева одинаковый, меняется только карта. Внизу у каждого варианта — в чём идея.
+</header>
+
+<section class="vv a">
+  <span class="vtag">Вариант A · Точечная сетка</span>
+  <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+    <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+    <p class="note">Материк собран из точек, как на инфографике. Страны поставок - насыщенно-синие точки, Беларусь - тёмная. Маршруты пунктиром «текут» от завода. Чище и технологичнее нынешней карты, без контуров и теней.</p></div>
+  <div class="vstage"><svg id="a-map"></svg></div>
+</section>
+
+<section class="vv b">
+  <span class="vtag">Вариант B · Силуэт и список</span>
+  <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+    <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+    <ol class="b-list" id="b-list"></ol>
+    <p class="note">Без соседей и линий: только наши страны белым «вырезом» на голубом фоне, с номерами. Справа номер - слева название; при наведении подсвечиваются оба. Самый спокойный и «журнальный» вариант.</p></div>
+  <div class="vstage"><svg id="b-map"></svg></div>
+</section>
+
+<section class="vv c">
+  <span class="vtag">Вариант C · Глобус</span>
+  <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+    <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+    <p class="note">Объёмный глобус медленно покачивается, его можно крутить мышью или пальцем. Маршруты - по дугам большого круга, как реальные пути. Эффектно, но занимает меньше ширины.</p></div>
+  <div class="vstage"><svg id="c-globe"></svg></div>
+</section>
+
+<section class="vv d">
+  <span class="vtag">Вариант D · Тёмная логистика</span>
+  <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+    <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+    <p class="note">Тёмно-синий блок-акцент между светлыми секциями. По маршрутам непрерывно бегут световые импульсы - «отгрузки в пути». Сильнее всего передаёт масштаб и движение.</p></div>
+  <div class="vstage"><svg id="d-map"></svg></div>
+</section>
+
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script>
+(async () => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const HUB = [30.57, 52.72];
+  const SUPPLY = ['112', '643', '398', '860', '417', '762', '795', '031', '051'];
+  const ROUTES = [[37.62, 55.76], [30.32, 59.94], [39.72, 47.22], [49.11, 55.79], [60.60, 56.84], [82.92, 55.03], [92.87, 56.01], [104.28, 52.29], [135.07, 48.48], [131.89, 43.12],
+    [71.43, 51.13], [76.89, 43.24], [69.24, 41.30], [74.59, 42.87], [68.79, 38.56], [58.38, 37.95], [49.87, 40.41], [44.51, 40.18]];
+  const LABELS = [['Россия', 96, 62.5, 'xl'], ['Казахстан', 67, 48.2, 'l'], ['Центральная Азия', 66, 36.2, ''], ['Кавказ', 45.5, 42.6, '']];
+  const topo = await fetch('vendor/countries-110m.json').then(r => r.json());
+  const fc = topojson.feature(topo, topo.objects.countries);
+  const id3 = f => String(f.id).padStart(3, '0');
+  const sup = fc.features.filter(f => SUPPLY.includes(id3(f)));
+  const supFC = { type: 'FeatureCollection', features: sup };
+  const W = 1200, H = 680;
+  const mkProj = () => d3.geoConicConformal().parallels([48, 66]).rotate([-82, 0]).fitExtent([[40, 30], [W - 30, H - 20]], supFC).clipExtent([[-60, -60], [W + 60, H + 60]]);
+  const arcD = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    const cx = (a[0] + b[0]) / 2 + dy * .12, cy = (a[1] + b[1]) / 2 - Math.abs(dx) * .14 - len * .04; return `M${a[0]},${a[1]} Q${cx},${cy} ${b[0]},${b[1]}`; };
+  const hubMark = (svg, p, cls) => { const g = el('g', { class: cls, transform: `translate(${p[0]},${p[1]})` }, svg);
+    el('circle', { r: 20, class: cls === 'd-hub' ? 'halo' : 'pulse' }, g); el('circle', { r: 7 }, g);
+    const t = el('text', { x: -14, y: 30, 'text-anchor': 'end' }, g); t.textContent = 'Буда-Кошелево'; return g; };
+  const labels = (svg, proj, cls) => LABELS.forEach(([t, lon, lat, s]) => { const p = proj([lon, lat]);
+    el('text', { x: p[0], y: p[1], 'text-anchor': 'middle', class: cls + (s ? ' ' + s : '') }, svg).textContent = t; });
+
+  /* ---------- A: точечная сетка ---------- */
+  {
+    const svg = document.getElementById('a-map'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const proj = mkProj();
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const cx = cv.getContext('2d', { willReadFrequently: true }); const pth = d3.geoPath(proj, cx);
+    fc.features.forEach(f => { const i = id3(f); if (i === '010') return;
+      cx.fillStyle = i === '112' ? '#ff0000' : SUPPLY.includes(i) ? '#00ff00' : '#0000ff'; cx.beginPath(); pth(f); cx.fill(); });
+    const px = cx.getImageData(0, 0, W, H).data, step = 9, g = el('g', {}, svg);
+    let html = '';
+    for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
+      const o = ((y | 0) * W + (x | 0)) * 4, r = px[o], gg = px[o + 1], b = px[o + 2];
+      if (r + gg + b < 200) continue;
+      const c = r > 200 ? 'a-dot by' : gg > 200 ? 'a-dot s' : 'a-dot';
+      html += `<circle class="${c}" cx="${x}" cy="${y}" r="${c === 'a-dot' ? 2.4 : 3.1}"/>`;
+    }
+    g.innerHTML = html;
+    const hub = proj(HUB), gr = el('g', {}, svg);
+    ROUTES.forEach(c => { const p = proj(c); el('path', { d: arcD(hub, p), class: 'a-route' }, gr); el('circle', { cx: p[0], cy: p[1], r: 4.5, class: 'a-end' }, gr); });
+    labels(svg, proj, 'lab'); hubMark(svg, hub, 'hub');
+  }
+
+  /* ---------- B: силуэт и список ---------- */
+  {
+    const svg = document.getElementById('b-map'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const proj = mkProj(), path = d3.geoPath(proj);
+    const LIST = [['112', 'Беларусь', [28.0, 53.5]], ['643', 'Россия', [96, 62]], ['398', 'Казахстан', [67.5, 48]], ['860', 'Узбекистан', [63.5, 41.6]],
+      ['417', 'Кыргызстан', [74.8, 41.5]], ['762', 'Таджикистан', [71, 38.7]], ['795', 'Туркменистан', [59, 39.3]], ['031', 'Азербайджан', [47.8, 40.3]], ['051', 'Армения', [44.9, 40.2]]];
+    const ol = document.getElementById('b-list'); const map = {};
+    sup.forEach(f => { map[id3(f)] = { sil: el('path', { d: path(f), class: 'b-sil' + (id3(f) === '112' ? ' by' : '') }, svg) }; });
+    LIST.forEach(([i, name, c], k) => {
+      const p = proj(c), n = String(k + 1).padStart(2, '0');
+      const g = el('g', { class: 'b-pin' + (i === '112' ? ' by' : ''), transform: `translate(${p[0]},${p[1]})` }, svg);
+      const inner = el('g', {}, g); el('circle', { r: i === '051' || i === '031' ? 12 : 15 }, inner); el('text', {}, inner).textContent = n;
+      const li = document.createElement('li'); li.innerHTML = `<b>${n}</b>${name}${i === '112' ? ' · завод' : ''}`; ol.appendChild(li);
+      Object.assign(map[i], { pin: inner, li });
+      const on = v => { map[i].sil.classList.toggle('is-hl', v); inner.classList.toggle('is-hl', v); inner.parentNode.classList.toggle('is-hl', v); li.classList.toggle('is-hl', v); };
+      [li, g, map[i].sil].forEach(n2 => { n2.addEventListener('mouseenter', () => on(true)); n2.addEventListener('mouseleave', () => on(false)); });
+    });
+  }
+
+  /* ---------- C: глобус ---------- */
+  {
+    const S = 640, svg = document.getElementById('c-globe'); svg.setAttribute('viewBox', `0 0 ${S} ${S}`);
+    const defs = el('defs', {}, svg);
+    const sea = el('radialGradient', { id: 'cSea', cx: '38%', cy: '32%', r: '75%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#f3f8fc' }, sea); el('stop', { offset: '100%', 'stop-color': '#bcd3e8' }, sea);
+    const rim = el('radialGradient', { id: 'cRim', cx: '50%', cy: '50%', r: '50%' }, defs);
+    el('stop', { offset: '82%', 'stop-color': '#013a77', 'stop-opacity': 0 }, rim); el('stop', { offset: '100%', 'stop-color': '#013a77', 'stop-opacity': .22 }, rim);
+    const proj = d3.geoOrthographic().scale(S / 2 - 8).translate([S / 2, S / 2]).clipAngle(90), path = d3.geoPath(proj);
+    const sphere = el('path', { class: 'c-sea' }, svg), grat = el('path', { class: 'c-grat' }, svg);
+    const gl = el('g', {}, svg), gs = el('g', {}, svg), gr = el('g', {}, svg);
+    const land = fc.features.filter(f => !SUPPLY.includes(id3(f))).map(f => ({ f, p: el('path', { class: 'c-land' }, gl) }));
+    const sp = sup.map(f => ({ f, p: el('path', { class: 'c-sup' + (id3(f) === '112' ? ' by' : '') }, gs) }));
+    const routes = ROUTES.map(c => ({ g: { type: 'LineString', coordinates: [HUB, c] }, c, p: el('path', { class: 'c-route' }, gr), e: el('circle', { r: 3.6, class: 'c-end' }, gr) }));
+    const hubG = el('g', { class: 'hub' }, svg); el('circle', { r: 16, class: 'pulse' }, hubG); el('circle', { r: 6 }, hubG);
+    el('circle', { cx: S / 2, cy: S / 2, r: S / 2 - 8, class: 'c-rim' }, svg);
+    const G = d3.geoGraticule10();
+    let rot = [-68, -46, 0], drag = null, t0 = performance.now();
+    const vis = c => d3.geoDistance(c, [-rot[0], -rot[1]]) < Math.PI / 2 - .02;
+    function draw() {
+      proj.rotate(rot);
+      sphere.setAttribute('d', path({ type: 'Sphere' })); grat.setAttribute('d', path(G));
+      land.forEach(o => o.p.setAttribute('d', path(o.f) || '')); sp.forEach(o => o.p.setAttribute('d', path(o.f) || ''));
+      routes.forEach(o => { o.p.setAttribute('d', path(o.g) || ''); const v = vis(o.c), q = proj(o.c); o.e.style.display = v ? '' : 'none'; if (v) { o.e.setAttribute('cx', q[0]); o.e.setAttribute('cy', q[1]); } });
+      const h = proj(HUB); hubG.style.display = vis(HUB) ? '' : 'none'; hubG.setAttribute('transform', `translate(${h[0]},${h[1]})`);
+    }
+    function tick(t) { if (!drag) rot[0] = -68 + Math.sin((t - t0) / 5200) * 22; draw(); requestAnimationFrame(tick); }
+    svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, r: rot.slice() }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener('pointermove', e => { if (!drag) return; rot = [drag.r[0] + (e.clientX - drag.x) * .35, Math.max(-75, Math.min(-10, drag.r[1] - (e.clientY - drag.y) * .35)), 0]; });
+    svg.addEventListener('pointerup', () => { if (drag) { t0 = performance.now() - Math.asin(Math.max(-1, Math.min(1, (rot[0] + 68) / 22))) * 5200; } drag = null; });
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- D: тёмная логистика ---------- */
+  {
+    const svg = document.getElementById('d-map'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const proj = mkProj(), path = d3.geoPath(proj);
+    const defs = el('defs', {}, svg);
+    const sg = el('linearGradient', { id: 'dSpark' }, defs); el('stop', { offset: '0', 'stop-color': '#9fd0ff' }, sg); el('stop', { offset: '1', 'stop-color': '#ffffff' }, sg);
+    const halo = el('radialGradient', { id: 'dHalo' }, defs); el('stop', { offset: '0', 'stop-color': '#6fb6ff', 'stop-opacity': .7 }, halo); el('stop', { offset: '1', 'stop-color': '#6fb6ff', 'stop-opacity': 0 }, halo);
+    const [[x0, y0], [x1, y1]] = [[-60, -60], [W + 60, H + 60]];
+    fc.features.forEach(f => { const i = id3(f); if (i === '010' || SUPPLY.includes(i)) return; const b = path.bounds(f);
+      if (b[1][0] < x0 || b[0][0] > x1 || b[1][1] < y0 || b[0][1] > y1) return; el('path', { d: path(f), class: 'd-land' }, svg); });
+    sup.forEach(f => el('path', { d: path(f), class: 'd-sup' + (id3(f) === '112' ? ' by' : '') }, svg));
+    const hub = proj(HUB), sparks = [];
+    ROUTES.forEach((c, k) => { const p = proj(c), d = arcD(hub, p);
+      el('path', { d, class: 'd-route' }, svg);
+      const s = el('path', { d, class: 'd-spark' }, svg); const L = s.getTotalLength();
+      sparks.push({ s, L, off: (k * .137) % 1, dur: 2600 + L * 3 });
+      el('circle', { cx: p[0], cy: p[1], r: 3.4, class: 'd-end' }, svg); });
+    labels(svg, proj, 'd-lab'); hubMark(svg, hub, 'd-hub');
+    const tail = 70;
+    (function loop(t) { sparks.forEach(o => { const k = ((t / o.dur) + o.off) % 1; const head = k * (o.L + tail);
+      o.s.style.strokeDasharray = `0 ${Math.max(0, head - tail)} ${Math.min(tail, head)} ${o.L + tail}`; o.s.style.opacity = k > .92 ? (1 - k) / .08 : 1; });
+      requestAnimationFrame(loop); })(0);
+  }
+})();
+</script>
+</body>
+</html>
