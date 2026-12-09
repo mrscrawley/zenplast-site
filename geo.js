@@ -20,10 +20,19 @@
     li.appendChild(b); list.appendChild(li);
     items[id] = { chip: b };
   });
+  // подсветка: страну не переставляем в DOM (иначе теряется mouseleave и подсветка «залипает»),
+  // а рисуем её копию в верхнем слое без событий мыши
+  let cur = null, over = null;
   const hl = (id, on) => {
+    if (on && cur && cur !== id) hl(cur, false);
     const it = items[id]; if (!it) return;
     it.chip.classList.toggle('is-hl', on);
-    if (it.path) { it.path.classList.toggle('is-hl', on); if (on) it.path.parentNode.appendChild(it.path); }
+    if (it.path) it.path.classList.toggle('is-hl', on);
+    if (over) {
+      if (on && it.path) { over.setAttribute('d', it.path.getAttribute('d')); over.setAttribute('class', 'geo-c is-hl' + (id === '112' ? ' is-by' : '')); over.style.display = ''; }
+      else over.style.display = 'none';
+    }
+    cur = on ? id : (cur === id ? null : cur);
   };
   C.forEach(([id]) => {
     const b = items[id].chip;
@@ -46,7 +55,9 @@
     });
     // Беларусь поверх, чтобы её край не перекрывала обводка соседей
     g.appendChild(items['112'].path);
-    svg.replaceChildren(g);
+    over = document.createElementNS(NS, 'path'); over.style.pointerEvents = 'none'; over.style.display = 'none';
+    svg.replaceChildren(g, over);
+    svg.addEventListener('mouseleave', () => cur && hl(cur, false));
   }
   const load = () => fetch(asset('vendor/countries-110m.json')).then(r => r.json()).then(build).catch(() => {});
   if ('IntersectionObserver' in window) {
