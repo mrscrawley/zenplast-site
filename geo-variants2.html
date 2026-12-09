@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>География поставок — новые варианты</title>
+<link rel="stylesheet" href="style.css?v=130">
+<style>
+  body{background:var(--bg);color:var(--ink);margin:0}
+  .vh{padding:6svh var(--pad) 2svh;font:500 14px var(--body);color:var(--ink-2)}
+  .vh h1{font:500 clamp(28px,3vw,44px)/1.05 var(--display);color:var(--ink);margin:0 0 8px;letter-spacing:-.02em}
+  .vv{padding:14svh var(--pad) 12svh;position:relative;min-height:90svh}
+  .vv + .vv{border-top:1px solid var(--line)}
+  .vtag{position:absolute;top:28px;left:var(--pad);font:600 13px var(--body);letter-spacing:.04em;color:var(--blue);background:#fff;border-radius:99px;padding:7px 14px}
+  .vv h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw);margin:14px 0 18px}
+  .note{margin-top:22px;font:400 14px/1.5 var(--body);color:var(--ink-2);max-width:34em;border-left:2px solid var(--blue);padding-left:14px}
+  .two{display:grid;grid-template-columns:minmax(300px,34%) 1fr;gap:5vw;align-items:center}
+  .sil{fill:var(--blue)}
+
+  /* E — типографика */
+  .e-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .e-list li{display:grid;grid-template-columns:56px 1fr auto 120px;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+  .e-list li:hover{background:rgba(255,255,255,.45);padding-left:12px}
+  .e-n{font:500 13px var(--body);color:var(--blue)}
+  .e-name{font:400 clamp(26px,3.2vw,46px)/1 var(--display);letter-spacing:-.02em}
+  .e-li-by .e-name{color:var(--blue);font-weight:500}
+  .e-reg{font:500 14px var(--body);color:var(--ink-2);white-space:nowrap}
+  .e-list svg{width:120px;height:56px;display:block}
+  .e-list .sil{fill:#9dbfe0}.e-li-by .sil{fill:var(--blue)}
+
+  /* F — карточки-марки */
+  .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .f-card{background:rgba(255,255,255,.55);border-radius:20px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px;transition:transform .3s,background .3s}
+  .f-card:hover{transform:translateY(-4px);background:#fff}
+  .f-card svg{width:100%;height:120px;display:block;margin-bottom:10px}
+  .f-card .sil{fill:#a9c7e4}
+  .f-card b{font:500 20px var(--body)}
+  .f-card span{font:400 14px var(--body);color:var(--ink-2)}
+  .f-card.by{background:var(--blue);color:#fff}.f-card.by .sil{fill:#fff}.f-card.by span{color:#cfe0f2}
+
+  /* G — кольца расстояний */
+  #g-rings{width:100%;max-width:720px;height:auto;display:block;margin-left:auto}
+  .g-ring{fill:none;stroke:#fff;stroke-width:1.2}
+  .g-ring-l{font:500 12px var(--body);fill:#7f97b0}
+  .g-dot{fill:var(--blue)}
+  .g-lab{font:500 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+  .g-lab small{fill:var(--ink-2)}
+  .g-hub{fill:var(--blue-2)}
+  .g-hubl{font:600 16px var(--body);fill:var(--blue-2)}
+
+  /* H — силуэт-водяной знак */
+  .h-head{text-align:center;max-width:820px;margin:0 auto}
+  .h-head .sec-lead{margin:0 auto}
+  #h-sil{width:100%;max-width:1200px;height:auto;display:block;margin:2svh auto 0}
+  #h-sil .sil{fill:#bcd4ea}
+  #h-sil .sil.by{fill:var(--blue)}
+  .h-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:1svh}
+  .h-chips span{background:#fff;border-radius:99px;padding:10px 18px;font:500 15px var(--body)}
+  .h-chips span.by{background:var(--blue);color:#fff}
+
+  @media (max-width:900px){.two{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr}.e-list li{grid-template-columns:36px 1fr 90px}.e-reg{display:none}}
+</style>
+</head>
+<body>
+<header class="vh">
+  <h1>География поставок — 4 новых подачи</h1>
+  Без карты с линиями. Всё статично, в палитре сайта.
+</header>
+
+<section class="vv">
+  <span class="vtag">Вариант E · Типографика</span>
+  <div class="two">
+    <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+      <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+      <p class="note">Список стран крупным шрифтом, как оглавление журнала. Справа у каждой строки - маленький силуэт страны. Беларусь выделена синим как страна завода.</p></div>
+    <ul class="e-list" id="e-list"></ul>
+  </div>
+</section>
+
+<section class="vv">
+  <span class="vtag">Вариант F · Карточки стран</span>
+  <div class="two">
+    <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+      <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+      <p class="note">9 карточек в стиле карточек каталога на главной: силуэт страны, название и столица. Карточка Беларуси синяя - там завод.</p></div>
+    <div class="f-grid" id="f-grid"></div>
+  </div>
+</section>
+
+<section class="vv">
+  <span class="vtag">Вариант G · Расстояния от завода</span>
+  <div class="two">
+    <div><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+      <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p>
+      <p class="note">Схема вместо карты: завод в центре, кольца - расстояние в километрах, города стоят по реальному направлению и удалённости. Инженерно и необычно.</p></div>
+    <svg id="g-rings"></svg>
+  </div>
+</section>
+
+<section class="vv">
+  <span class="vtag">Вариант H · Силуэт и чипсы</span>
+  <div class="h-head"><p class="eyebrow">География поставок</p><h2>Беларусь, Россия и&nbsp;страны СНГ</h2>
+    <p class="sec-lead">Отгружаем из&nbsp;Буда‑Кошелево по&nbsp;всей Беларуси и&nbsp;России, в&nbsp;Центральную Азию и&nbsp;на&nbsp;Кавказ.</p></div>
+  <svg id="h-sil"></svg>
+  <div class="h-chips" id="h-chips"></div>
+  <p class="note" style="margin:30px auto 0">Заголовок по центру, под ним широкий единый силуэт наших стран без границ, соседей и линий - как логотип. Ниже ряд «таблеток» со странами. Минимум деталей.</p>
+</section>
+
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script>
+(async () => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const C = [ // id, страна, регион, столица/город для схемы, [lon,lat]
+    ['112', 'Беларусь', 'завод', 'Минск', [27.56, 53.90]], ['643', 'Россия', 'вся страна', 'Москва', [37.62, 55.76]],
+    ['398', 'Казахстан', 'Центральная Азия', 'Астана', [71.43, 51.13]], ['860', 'Узбекистан', 'Центральная Азия', 'Ташкент', [69.24, 41.30]],
+    ['417', 'Кыргызстан', 'Центральная Азия', 'Бишкек', [74.59, 42.87]], ['762', 'Таджикистан', 'Центральная Азия', 'Душанбе', [68.79, 38.56]],
+    ['795', 'Туркменистан', 'Центральная Азия', 'Ашхабад', [58.38, 37.95]], ['031', 'Азербайджан', 'Кавказ', 'Баку', [49.87, 40.41]],
+    ['051', 'Армения', 'Кавказ', 'Ереван', [44.51, 40.18]]];
+  const topo = await fetch('vendor/countries-110m.json').then(r => r.json());
+  const fc = topojson.feature(topo, topo.objects.countries);
+  const F = id => fc.features.find(f => String(f.id).padStart(3, '0') === id);
+  // силуэт страны в рамке w×h
+  const sil = (svg, id, w, h, pad = 4) => {
+    const f = F(id), c = d3.geoCentroid(f);
+    const p = d3.geoConicEqualArea().parallels([c[1] - 8, c[1] + 8]).rotate([-c[0], 0]).fitExtent([[pad, pad], [w - pad, h - pad]], f);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`); el('path', { d: d3.geoPath(p)(f), class: 'sil' }, svg);
+  };
+
+  /* E */
+  const ul = document.getElementById('e-list');
+  C.forEach(([id, name, reg], i) => {
+    const li = document.createElement('li'); if (id === '112') li.className = 'e-li-by';
+    li.innerHTML = `<span class="e-n">${String(i + 1).padStart(2, '0')}</span><span class="e-name">${name}</span><span class="e-reg">${reg}</span>`;
+    const s = document.createElementNS(NS, 'svg'); li.appendChild(s); ul.appendChild(li); sil(s, id, 120, 56);
+  });
+
+  /* F */
+  const grid = document.getElementById('f-grid');
+  C.forEach(([id, name, , cap]) => {
+    const d = document.createElement('div'); d.className = 'f-card' + (id === '112' ? ' by' : '');
+    const s = document.createElementNS(NS, 'svg'); d.appendChild(s);
+    d.insertAdjacentHTML('beforeend', `<b>${name}</b><span>${id === '112' ? 'Завод · Буда-Кошелево' : cap}</span>`);
+    grid.appendChild(d); sil(s, id, 240, 120);
+  });
+
+  /* G — кольца */
+  {
+    const svg = document.getElementById('g-rings'), S = 720, R = S / 2 - 40, cx = S / 2, cy = S / 2;
+    svg.setAttribute('viewBox', `0 0 ${S} ${S}`);
+    const HUB = [30.57, 52.72], MAX = 7500, rs = km => Math.sqrt(km / MAX) * R;
+    [500, 1500, 3000, 5000, 7500].forEach(km => { el('circle', { cx, cy, r: rs(km), class: 'g-ring' }, svg);
+      el('text', { x: cx + 6, y: cy - rs(km) - 6, class: 'g-ring-l' }, svg).textContent = km.toLocaleString('ru') + ' км'; });
+    const pts = [['Минск', [27.56, 53.90]], ['Москва', [37.62, 55.76]], ['Санкт-Петербург', [30.32, 59.94]], ['Екатеринбург', [60.60, 56.84]],
+      ['Новосибирск', [82.92, 55.03]], ['Владивосток', [131.89, 43.12]], ['Астана', [71.43, 51.13]], ['Алматы', [76.89, 43.24]], ['Ташкент', [69.24, 41.30]],
+      ['Баку', [49.87, 40.41]], ['Ереван', [44.51, 40.18]]];
+    const rad = Math.PI / 180;
+    pts.forEach(([n, c]) => {
+      const km = d3.geoDistance(HUB, c) * 6371;
+      const [l1, p1, l2, p2] = [HUB[0] * rad, HUB[1] * rad, c[0] * rad, c[1] * rad];
+      const brg = Math.atan2(Math.sin(l2 - l1) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(l2 - l1));
+      const r = rs(km), x = cx + r * Math.sin(brg), y = cy - r * Math.cos(brg);
+      el('circle', { cx: x, cy: y, r: 5, class: 'g-dot' }, svg);
+      const right = x >= cx - 4;
+      const t = el('text', { x: x + (right ? 10 : -10), y: y + 5, 'text-anchor': right ? 'start' : 'end', class: 'g-lab' }, svg);
+      t.textContent = n; const s = el('tspan', { dx: 6, style: 'font-size:12px;fill:#7f97b0' }, t); s.textContent = Math.round(km / 10) * 10 + ' км';
+    });
+    el('circle', { cx, cy, r: 9, class: 'g-hub' }, svg);
+    el('text', { x: cx, y: cy + 28, 'text-anchor': 'middle', class: 'g-hubl' }, svg).textContent = 'Буда-Кошелево';
+  }
+
+  /* H — единый силуэт */
+  {
+    const svg = document.getElementById('h-sil'), W = 1200, H = 520; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const feats = C.map(c => F(c[0]));
+    const p = d3.geoConicConformal().parallels([48, 66]).rotate([-82, 0]).fitExtent([[20, 10], [W - 20, H - 10]], { type: 'FeatureCollection', features: feats });
+    const path = d3.geoPath(p);
+    // объединяем страны в один силуэт без внутренних границ
+    const geoms = topo.objects.countries.geometries.filter(g => C.some(c => c[0] !== '112' && c[0] === String(g.id).padStart(3, '0')));
+    el('path', { d: path(topojson.merge(topo, geoms)), class: 'sil' }, svg);
+    el('path', { d: path(F('112')), class: 'sil by' }, svg);
+    const ch = document.getElementById('h-chips');
+    C.forEach(([id, name]) => { const s = document.createElement('span'); if (id === '112') s.className = 'by'; s.textContent = name; ch.appendChild(s); });
+  }
+})();
+</script>
+</body>
+</html>
