@@ -1,4 +1,4 @@
-// География поставок: тёмная статичная карта. Страны поставок подсвечены, маршруты из Буда-Кошелево светятся от завода к городам.
+// География поставок: статичная карта в светлой палитре сайта. Страны поставок подсвечены, маршруты из Буда-Кошелево светятся от завода к городам.
 // Без анимации и прокрутки: карта рисуется один раз (вариант D со страницы geo-variants.html).
 (() => {
   const svg = document.getElementById('geo-map');
@@ -35,7 +35,7 @@
     proj.clipExtent(CLIP);
     const defs = el('defs', {});
     const halo = el('radialGradient', { id: 'geoHalo' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#6fb6ff', 'stop-opacity': .65 }, halo); el('stop', { offset: '1', 'stop-color': '#6fb6ff', 'stop-opacity': 0 }, halo);
+    el('stop', { offset: '0', 'stop-color': '#014e9e', 'stop-opacity': .3 }, halo); el('stop', { offset: '1', 'stop-color': '#014e9e', 'stop-opacity': 0 }, halo);
     const gLand = el('g', { class: 'geo-land' }), gArcs = el('g', { class: 'geo-arcs' }), gDots = el('g', { class: 'geo-dots' }), gLab = el('g', { class: 'geo-labels' });
     if (fc) {
       const [[x0, y0], [x1, y1]] = CLIP;
@@ -55,7 +55,7 @@
       // дуга чуть выгнута вверх, как авиамаршрут; свет гаснет от завода к городу
       const cx = (hub[0] + p[0]) / 2 + dy * .12, cy = (hub[1] + p[1]) / 2 - Math.abs(dx) * .14 - len * .04;
       const lg = el('linearGradient', { id: 'geoR' + i, gradientUnits: 'userSpaceOnUse', x1: hub[0], y1: hub[1], x2: p[0], y2: p[1] }, defs);
-      el('stop', { offset: '0', 'stop-color': '#bfe0ff', 'stop-opacity': .95 }, lg); el('stop', { offset: '1', 'stop-color': '#4a8fd6', 'stop-opacity': .4 }, lg);
+      el('stop', { offset: '0', 'stop-color': '#013a77', 'stop-opacity': .95 }, lg); el('stop', { offset: '1', 'stop-color': '#014e9e', 'stop-opacity': .4 }, lg);
       el('path', { d: `M${hub[0]},${hub[1]} Q${cx},${cy} ${p[0]},${p[1]}`, class: 'geo-arc', stroke: `url(#geoR${i})` }, gArcs);
       el('circle', { cx: p[0], cy: p[1], r: 3.6, class: 'geo-end' }, gDots);
     });

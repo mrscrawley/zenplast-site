@@ -469,28 +469,27 @@ p{margin:0}
 .logos li:hover img{filter:none;opacity:1}
 
 /* ГЕОГРАФИЯ ПОСТАВОК */
-.geo{--geo-bg:#0a2240;display:grid;grid-template-columns:minmax(300px,36%) 1fr;align-items:center;gap:4vw;padding:24svh var(--pad);color:#e8f0f8;overflow:hidden;
-  background:linear-gradient(180deg,var(--bg) 0%,var(--geo-bg) 20%,var(--geo-bg) 80%,var(--bg) 100%)}
+.geo{display:grid;grid-template-columns:minmax(300px,36%) 1fr;align-items:center;gap:4vw;padding:12svh var(--pad);background:var(--bg);overflow:hidden}
 .geo-copy{display:flex;flex-direction:column;gap:18px}
-.geo .eyebrow{color:#8dbcec}
-.geo h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw);color:#f2f7fc}
-.geo .sec-lead{color:#b3c6da}
+.geo h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw)}
 .geo-stage{position:relative;min-width:0}
 /* края карты растворяются в фоне */
 #geo-map{width:100%;height:auto;max-height:76svh;display:block;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 93%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 93%,transparent 100%);mask-composite:intersect}
-.geo-country{fill:#102b4c;stroke:#1b3b62;stroke-width:.8;stroke-linejoin:round}
-.geo-sup-c{fill:#16406d;stroke:#3e72a8;stroke-width:1;stroke-linejoin:round}
-.geo-sup-c.is-by{fill:#2f74bd;stroke:#8dbcec}
-.geo-arc{fill:none;stroke-width:1.4;stroke-linecap:round}
-.geo-end{fill:#a8d4ff}
-.geo-lab{font:500 20px var(--body);fill:#8aa3bd;letter-spacing:.01em}
-.geo-lab--xl{font-size:44px;fill:#d4e5f6;letter-spacing:-.02em}
-.geo-lab--l{font-size:26px;fill:#b9d0e8}
-.geo-hub circle{fill:#bfe0ff}
+.geo-country{fill:#c4d8ea;stroke:var(--bg);stroke-width:1;stroke-linejoin:round}
+.geo-sup-c{fill:#8db4dc;stroke:#c9dcee;stroke-width:1;stroke-linejoin:round}
+.geo-sup-c.is-by{fill:var(--blue);stroke:#c9dcee}
+.geo-arc{fill:none;stroke-width:1.5;stroke-linecap:round}
+.geo-end{fill:#fff;stroke:var(--blue);stroke-width:1.8}
+.geo-hub text,.geo-lab{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.geo-lab{font:500 20px var(--body);fill:var(--ink-2);letter-spacing:.01em}
+.geo-lab--xl,.geo-lab--l{stroke:none;fill:#fff}
+.geo-lab--xl{font-size:44px;letter-spacing:-.02em}
+.geo-lab--l{font-size:26px}
+.geo-hub circle{fill:var(--blue-2)}
 .geo-hub .halo{fill:url(#geoHalo)}
-.geo-hub text{font:600 19px var(--body);fill:#f2f7fc}
+.geo-hub text{font:600 19px var(--body);fill:var(--blue-2)}
 
 /* ВАКАНСИИ (п.8) */
 .jobs-copy{display:flex;flex-direction:column;gap:16px}
