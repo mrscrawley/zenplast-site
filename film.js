@@ -46,7 +46,10 @@
   // проигрывается как обычное видео (вперёд — film.mp4, назад — film-rev.mp4), без покадровой перемотки.
   const story = document.querySelector('.story'), film = document.getElementById('storyfilm'), rev = document.getElementById('storyfilmrev');
   if (story && film) {
-    const K = 7; let dur = 0, seg = 0, curK = 0, tgtK = 0, busy = false, gen = 0;
+    const K = 7;
+    // скорость перехода по номеру отрезка: IML (отрезок 4) сжат при сборке втрое — играем почти в реальном темпе
+    const RATE = [2.5, 2.5, 2.5, 2.5, 1.1, 2.5, 2.5];
+    let dur = 0, seg = 0, curK = 0, tgtK = 0, busy = false, gen = 0;
     [film, rev].forEach(v => { if (!v) return; v.muted = true; v.playsInline = true; const w = () => { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); }; w(); addEventListener('touchstart', w, { once: true, passive: true }); });
     const meta = () => { dur = film.duration || 0; seg = dur / K; };
     // обратная копия (для шага назад) грузится позже: сначала основной фильм, потом она
@@ -61,9 +64,10 @@
     async function run() {
       if (busy || !seg) return; busy = true; const my = gen; story.classList.remove('at-start');
       while (tgtK !== curK && my === gen) {
-        const k = tgtK, rate = 2.5;
+        const k = tgtK;
         // дальний прыжок: встаём на соседний с целью кадр и проигрываем только последний переход
         if (Math.abs(k - curK) > 1) { const pre = k > curK ? k - 1 : k + 1; await seek(film, pre * seg); curK = pre; }
+        const rate = RATE[Math.min(k, curK)] || 2.5;
         if (k > curK || !rev || rev.readyState < 2) {
           if (k < curK) { await seek(film, k * seg); curK = k; break; }
           film.playbackRate = rate; story.classList.remove('is-rev');
