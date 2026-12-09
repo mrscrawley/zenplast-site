@@ -469,30 +469,28 @@ p{margin:0}
 .logos li:hover img{filter:none;opacity:1}
 
 /* ГЕОГРАФИЯ ПОСТАВОК */
-.geo{display:grid;grid-template-columns:minmax(300px,36%) 1fr;align-items:center;gap:4vw;padding:12svh var(--pad);background:var(--bg);overflow:hidden}
+.geo{--geo-bg:#0a2240;display:grid;grid-template-columns:minmax(300px,36%) 1fr;align-items:center;gap:4vw;padding:24svh var(--pad);color:#e8f0f8;overflow:hidden;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--geo-bg) 20%,var(--geo-bg) 80%,var(--bg) 100%)}
 .geo-copy{display:flex;flex-direction:column;gap:18px}
-.geo h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw)}
+.geo .eyebrow{color:#8dbcec}
+.geo h2{font-size:clamp(32px,calc(var(--u)*3.9),60px);line-height:1;font-weight:var(--dw);color:#f2f7fc}
+.geo .sec-lead{color:#b3c6da}
 .geo-stage{position:relative;min-width:0}
-#geo-map{width:100%;height:auto;max-height:76svh;display:block;overflow:visible}
-.geo-hub text,.geo-lab{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
-.geo-country{fill:url(#geoFill);stroke:var(--bg);stroke-width:1;opacity:.75}
-.geo-sup-c{fill:#dfe9f2;stroke:#f4f8fb;stroke-width:1.4;stroke-linejoin:round;transition:fill 1.2s ease}
-#geo-map.is-lit .geo-sup-c{fill:#b9d2ea}
-#geo-map.is-lit .geo-sup-c.is-by{fill:#2f6fb3}
-.geo-arc{fill:none;stroke:var(--blue-2);stroke-width:1.6;opacity:.45;stroke-linecap:round}
-.geo-city circle{fill:var(--blue);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .4s}
-.geo-city.is-on circle{opacity:1}
-.geo-by-dot{fill:#fff;opacity:0;transition:opacity .6s}
-#geo-map.is-lit .geo-by-dot{opacity:.95}
-.geo-lab{font:500 20px var(--body);fill:var(--ink-2);letter-spacing:.01em;opacity:0;transition:opacity .8s}
-#geo-map.is-done .geo-lab,#geo-map.is-lit .geo-lab--xl,#geo-map.is-lit .geo-lab--by{opacity:1}
-.geo-lab--xl{font-size:44px;font-weight:500;fill:var(--blue-2);letter-spacing:-.02em;opacity:0}
-.geo-lab--l{font-size:26px;fill:var(--blue-2)}
-.geo-lab--by{font-size:20px;font-weight:600;fill:var(--blue-2)}
-.geo-hub circle{fill:var(--blue)}
-.geo-hub .pulse{fill:var(--blue);opacity:.18;transform-origin:center;transform-box:fill-box;animation:geoPulse 2.4s ease-out infinite}
-.geo-hub text{font:600 20px var(--body);fill:var(--blue-2)}
-@keyframes geoPulse{0%{transform:scale(.5);opacity:.35}100%{transform:scale(2.2);opacity:0}}
+/* края карты растворяются в фоне */
+#geo-map{width:100%;height:auto;max-height:76svh;display:block;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 93%,transparent 100%);mask-composite:intersect}
+.geo-country{fill:#102b4c;stroke:#1b3b62;stroke-width:.8;stroke-linejoin:round}
+.geo-sup-c{fill:#16406d;stroke:#3e72a8;stroke-width:1;stroke-linejoin:round}
+.geo-sup-c.is-by{fill:#2f74bd;stroke:#8dbcec}
+.geo-arc{fill:none;stroke-width:1.4;stroke-linecap:round}
+.geo-end{fill:#a8d4ff}
+.geo-lab{font:500 20px var(--body);fill:#8aa3bd;letter-spacing:.01em}
+.geo-lab--xl{font-size:44px;fill:#d4e5f6;letter-spacing:-.02em}
+.geo-lab--l{font-size:26px;fill:#b9d0e8}
+.geo-hub circle{fill:#bfe0ff}
+.geo-hub .halo{fill:url(#geoHalo)}
+.geo-hub text{font:600 19px var(--body);fill:#f2f7fc}
 
 /* ВАКАНСИИ (п.8) */
 .jobs-copy{display:flex;flex-direction:column;gap:16px}
@@ -613,7 +611,7 @@ p{margin:0}
   .logos{grid-template-columns:repeat(3,1fr);gap:10px}
   .geo{grid-template-columns:1fr}
   .geo-stage{margin:0 calc(var(--pad) * -.6)}
-  .geo-lab{font-size:30px}.geo-lab--xl{font-size:60px}.geo-lab--l{font-size:36px}.geo-lab--by{font-size:28px}
+  .geo-lab{font-size:30px}.geo-lab--xl{font-size:60px}.geo-lab--l{font-size:36px}
   .geo-hub text{font-size:28px}
   .contacts{grid-template-columns:1fr}
   .ct-list{grid-template-columns:1fr;padding-top:0}
@@ -625,7 +623,6 @@ p{margin:0}
 
 
 @media (prefers-reduced-motion:reduce){
-  .geo-hub .pulse{animation:none}
   .step,.iml-list li,.iml-list p{transition:none}
 }
 
@@ -701,8 +698,6 @@ p{margin:0}
 .q-tag.t1{left:12%;top:24%}.q-tag.t1::before{left:100%}
 .q-tag.t2{left:calc(50% + min(56svh,500px) * .464 + 84px);top:44%}.q-tag.t2::before{right:100%}
 .q-tag.t3{left:12%;bottom:16%}.q-tag.t3::before{left:100%}
-.geo-stage{perspective:1600px}
-#geo-map{transform-origin:50% 70%;will-change:transform}
 @media (max-width:820px){.q-tag{font-size:10px;padding:6px 10px}.q-tag::before{display:none}.q-tag.t1{left:2%}.q-tag.t2{left:auto;right:2%}.q-tag.t3{left:6%}}
 
 /* 3D-модели тары и гранула под лупой */

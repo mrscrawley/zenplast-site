@@ -221,7 +221,6 @@
     gsap.fromTo('.q-cluster', { scale: .86, y: 30 }, { scale: 1, y: -10, ease: 'none', scrollTrigger: { trigger: '.q-lens', start: 'top bottom', end: 'bottom 30%', scrub: 1 } });
     gsap.utils.toArray('.q-tag').forEach((t, k) => gsap.fromTo(t, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .8, delay: k * .15, ease: 'power3.out', scrollTrigger: { trigger: '.q-lens', start: 'top 80%', toggleActions: 'play none none reverse' } }));
     // карта: разворачивается из наклона
-    gsap.fromTo('#geo-map', { rotateX: 42, y: 60, scale: .9 }, { rotateX: 0, y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.geo', start: 'top bottom', end: 'top 25%', scrub: 1 } });
   }
 
   /* ---------- ПРОИЗВОДСТВО: ролик играет, только пока виден; при прокрутке камера «отъезжает» ---------- */
