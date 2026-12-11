@@ -75,7 +75,7 @@
   const docTitle = document.title;
   ZP.applyLang = () => {
     root.lang = ZP.lang;
-    nodes.forEach(n => n.innerHTML = ZP.lang === 'en' ? n.dataset.en : ZP.lang === 'be' ? be(n.dataset.ru) : n.dataset.ru);
+    nodes.forEach(n => n.innerHTML = ZP.lang === 'en' ? n.dataset.en : ZP.lang === 'be' ? (n.dataset.be !== undefined ? n.dataset.be : be(n.dataset.ru)) : n.dataset.ru);
     attrEls.forEach(e => ['alt','aria-label','title'].forEach(a => { const ru = e.dataset['ru' + a.replace('-', '')]; if (ru) e.setAttribute(a, ZP.lang === 'en' ? (ATTR[ru] || ZP.tr(ru)) : ZP.lang === 'be' ? be(ru) : ru); }));
     if (docTitle.startsWith('Зен Пласт —')) document.title = ZP.lang === 'en' ? 'Zen Plast — polymer packaging manufacturer' : ZP.lang === 'be' ? 'Зэн Пласт — вытворца палімернай тары і ўпакоўкі' : docTitle;
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === ZP.lang));
@@ -85,6 +85,35 @@
     ZP.lang = b.dataset.lang; store.set('zp-lang', ZP.lang); ZP.applyLang(); closeMenu();
   }));
   ZP.applyLang();
+
+  // --- cookie: «Принять» / «Отклонить» рядом (Закон РБ № 99-З, позиция НЦЗПД); Метрика — только после «Принять»
+  const CFG = window.ZP_CFG || {}, ck = document.getElementById('ck-bar');
+  const loadYm = () => {
+    const id = +CFG.ym; if (!id || window.ym) return;
+    window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); }; window.ym.l = +new Date();
+    const t = document.createElement('script'); t.async = true; t.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.appendChild(t);
+    window.ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  };
+  ZP.consent = store.get('zp-cookie');
+  if (ZP.consent === 'all') loadYm();
+  else if (!ZP.consent && ck) ck.hidden = false;
+  if (ck) ck.querySelectorAll('[data-ck]').forEach(b => b.addEventListener('click', () => {
+    ZP.consent = b.dataset.ck; store.set('zp-cookie', ZP.consent); ck.hidden = true;
+    if (ZP.consent === 'all') loadYm();
+  }));
+  // отзыв согласия: стереть выбор и cookie Метрики, показать баннер заново
+  document.querySelectorAll('[data-cookie-reset]').forEach(b => b.addEventListener('click', () => {
+    const had = ZP.consent === 'all';
+    try { localStorage.removeItem('zp-cookie'); } catch (e) {}
+    ZP.consent = null;
+    if (had) {
+      const host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ym/.test(n))
+        .forEach(n => ['', host, '.' + host].forEach(d => { document.cookie = n + '=;max-age=0;path=/' + (d ? ';domain=' + d : ''); }));
+      location.reload(); return;
+    }
+    if (ck) { ck.hidden = false; const f = ck.querySelector('[data-ck]'); if (f) f.focus(); }
+  }));
 
   // --- шапка со стеклом
   const hdr = document.getElementById('hdr');

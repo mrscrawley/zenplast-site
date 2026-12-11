@@ -59,6 +59,7 @@ def rewrite(html, depth):
     html = html.replace(BASE + '/products/', up + 'index.html#range')
     html = html.replace(BASE + '/proizvodstvo/', up + 'factory.html')
     html = html.replace(BASE + '/vakansii/', up + 'jobs.html')
+    html = html.replace(BASE + '/politika-konfidencialnosti/', up + 'politika/')
     html = html.replace(BASE + '/#', up + 'index.html#')
     html = html.replace(T, up)                       # ZP_CFG.assets
     html = html.replace(BASE + '/wp-json/zp/v1/lead', '')  # в статике заявки не отправляются
@@ -87,6 +88,12 @@ def main():
         with open(os.path.join(OUT, s, 'index.html'), 'w') as f:
             f.write(rewrite(html, 2))
         print(f'stati/{s}/index.html')
+    # политика конфиденциальности -> politika/index.html
+    pol = os.path.join(ROOT, 'politika')
+    os.makedirs(pol, exist_ok=True)
+    with open(os.path.join(pol, 'index.html'), 'w') as f:
+        f.write(rewrite(get(BASE + '/politika-konfidencialnosti/').decode(), 1))
+    print('politika/index.html')
 
 
 if __name__ == '__main__':

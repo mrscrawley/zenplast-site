@@ -91,6 +91,35 @@
   }));
   ZP.applyLang();
 
+  // --- cookie: «Принять» / «Отклонить» рядом (Закон РБ № 99-З, позиция НЦЗПД); Метрика — только после «Принять»
+  const ck = document.getElementById('ck-bar');
+  const loadYm = () => {
+    const id = +CFG.ym; if (!id || window.ym) return;
+    window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); }; window.ym.l = +new Date();
+    const t = document.createElement('script'); t.async = true; t.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.appendChild(t);
+    window.ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  };
+  ZP.consent = store.get('zp-cookie');
+  if (ZP.consent === 'all') loadYm();
+  else if (!ZP.consent && ck) ck.hidden = false;
+  if (ck) ck.querySelectorAll('[data-ck]').forEach(b => b.addEventListener('click', () => {
+    ZP.consent = b.dataset.ck; store.set('zp-cookie', ZP.consent); ck.hidden = true;
+    if (ZP.consent === 'all') loadYm();
+  }));
+  // отзыв согласия: стереть выбор и cookie Метрики, показать баннер заново
+  document.querySelectorAll('[data-cookie-reset]').forEach(b => b.addEventListener('click', () => {
+    const had = ZP.consent === 'all';
+    try { localStorage.removeItem('zp-cookie'); } catch (e) {}
+    ZP.consent = null;
+    if (had) {
+      const host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ym/.test(n))
+        .forEach(n => ['', host, '.' + host].forEach(d => { document.cookie = n + '=;max-age=0;path=/' + (d ? ';domain=' + d : ''); }));
+      location.reload(); return;
+    }
+    if (ck) { ck.hidden = false; const f = ck.querySelector('[data-ck]'); if (f) f.focus(); }
+  }));
+
   // --- шапка со стеклом
   const hdr = document.getElementById('hdr');
   const onScroll = () => hdr && hdr.classList.toggle('is-glass', window.scrollY > 40 || document.body.classList.contains('page-product'));
